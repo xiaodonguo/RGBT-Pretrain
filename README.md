@@ -3,6 +3,13 @@
 This repository provides the RGB-T pretraining code of [TCSVT 2026] "TUNI: Unifying Pre-training and Fine-tuning with Modality-Aware Mutual Learning and Rectification for RGB-T Semantic Segmentation".
 Our implementation is modified from the [DFormer](https://github.com/VCIP-RGBD/RGBD-Pretrain) repository. Thanks for their excellent work!
 
+<p align="center">
+    <img src="https://github.com/xiaodonguo/TUNI-v2/blob/main/images/fig4.png" width="600"  width="1200"/> <br />
+    <em> 
+    Figure 3: Illustration of the MI-CML.
+    </em>
+</p>
+
 ## 1. 🚀 Get Start
 
 **1.1. Install**
@@ -21,13 +28,12 @@ Higher versions of PyTorch are also supported.
 
 **1.2. Prepare Datasets**
 
-First, you need to prepare the our ImageNet-1k-RGBT dataset.
-We share the RGB and pseudo-thermal images for the ImageNet-1K in the following links:
+First, you need to prepare the our ImageNet-1k-RGBT dataset (180G).
+We share the RGB and pseudo-thermal images (translated by sRGB-TIR) for the ImageNet-1K in the following links:
 
+| [Baidu Netdisk]()
 
-| [Baidu Netdisk](https://pan.baidu.com/s/1Ahzxzb1WL8fM0QSn0pbScw?pwd=7rz5)
-
-
+If the link becomes invalid, please let us know.
 Then, create the soft links:
 
 ```
@@ -37,8 +43,19 @@ ln -s path_to_imagenet_thermal datasets/Thermal_ImageNet
 
 ## 2. 🚀 Train.
 
+Regular supervised pre-train (ICRA 2026）
 ```
 bash train.sh
+```
+
+MI-CML pre-train (TCSVT 2026）
+```
+bash train_ml.sh
+```
+
+If GPU memory is limited
+```
+bash trainml_ac.sh
 ```
 
 After training, the checkpoints will be saved in the path `outputs/XXX', where the XXX is depends on the training config.
