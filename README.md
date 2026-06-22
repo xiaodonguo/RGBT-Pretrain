@@ -31,7 +31,7 @@ Higher versions of PyTorch are also supported.
 First, you need to prepare the our ImageNet-1k-RGBT dataset (180G).
 We share the RGB and pseudo-thermal images (translated by sRGB-TIR) for the ImageNet-1K in the following links:
 
-| [Baidu Netdisk]()
+| [Baidu Netdisk](https://pan.baidu.com/s/10246wf-BdWEZLWns3wIS6w?pwd=49r5)
 
 If the link becomes invalid, please let us know.
 Then, create the soft links:
