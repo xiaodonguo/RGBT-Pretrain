@@ -79,13 +79,13 @@ class ReaderImageFolder(Reader):
         # print(path)
         if 'train' in path:
             # depth_path='datasets/Depth_ImageNet/train/'+path.split('/')[-2]+'/'+path.split('/')[-1].replace('.JPEG','_depth.jpg')
-            depth_path = 'datasets/Depth_ImageNet/train/' + path.split('/')[-2] + '/' + path.split('/')[-1].replace(
+            t_path = 'datasets/Thermal_ImageNet/train/' + path.split('/')[-2] + '/' + path.split('/')[-1].replace(
                 '.JPEG', '.JPEG')
         else:
             # depth_path='datasets/Depth_ImageNet/val/'+path.split('/')[-2]+'/'+path.split('/')[-1].replace('.JPEG','_depth.jpg')
-            depth_path = 'datasets/Depth_ImageNet/val/' + path.split('/')[-2] + '/' + path.split('/')[-1].replace(
+            t_path = 'datasets/Thermal_ImageNet/val/' + path.split('/')[-2] + '/' + path.split('/')[-1].replace(
                 '.JPEG', '.JPEG')
-        return open(path, 'rb'), target, depth_path
+        return open(path, 'rb'), target, t_path
 
     def __len__(self):
         return len(self.samples)

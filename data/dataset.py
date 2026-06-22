@@ -51,12 +51,12 @@ class ImageDataset(data.Dataset):
 
 #这里定义了图像转换模式
     def __getitem__(self, index):
-        img, target, depth_img = self.reader[index]
+        img, target, t_img = self.reader[index]
 
         try:
             # print(img)
-            depth_img = open(depth_img,'rb')
-            depth_img = depth_img.read() if self.load_bytes else Image.open(depth_img).convert('L')
+            t_img = open(t_img,'rb')
+            t_img = t_img.read() if self.load_bytes else Image.open(t_img).convert('L')
             # img_w,img_h=img.size
             # depth_img=F.resize(depth_img,(img_h,img_w))
             img = img.read() if self.load_bytes else Image.open(img)
@@ -77,7 +77,7 @@ class ImageDataset(data.Dataset):
             # print(self.transform)
 
             # assert False
-            img, depth_img = self.transform(img, depth_img)
+            img, t_img = self.transform(img, t_img)
             # print('+++++++++++++++++++', img.dtype)
             
         
@@ -86,7 +86,7 @@ class ImageDataset(data.Dataset):
         elif self.target_transform is not None:
             target = self.target_transform(target)
 
-        return np.concatenate((img, np.expand_dims(depth_img,axis=0)),axis=0), target
+        return np.concatenate((img, np.expand_dims(t_img,axis=0)),axis=0), target
 
     def __len__(self):
         return len(self.reader)
